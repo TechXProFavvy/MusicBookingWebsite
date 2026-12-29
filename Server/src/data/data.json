@@ -1,0 +1,102 @@
+{
+  "bookings": [
+    {
+      "id": "79b78c99-f5f8-475b-811e-a030bd08f279",
+      "ev_date": "10-02-2026",
+      "event": "Marriage",
+      "time": "12:00 PM",
+      "location": "Nsukwa",
+      "n_days": 2,
+      "invitor": "favour",
+      "invitor_phone": "09048276055",
+      "booked_Date": "29/12/2026",
+      "booked_time": "14:51:14"
+    },
+    {
+      "id": "37d9992c-ec61-4ef8-80f6-16ade235f796",
+      "ev_date": "10-02-2026",
+      "event": "Burial Funeral",
+      "time": "12:00 PM",
+      "location": "Ogoni",
+      "n_days": 2,
+      "invitor": "favour",
+      "invitor_phone": "09068241479",
+      "booked_Date": "29/12/2026",
+      "booked_time": "14:54:07"
+    },
+    {
+      "id": "01473d3d-e87c-4af0-aa99-be1f70c8dd28",
+      "ev_date": "10-02-2026",
+      "event": "Burial Funeral",
+      "time": "12:00 PM",
+      "location": "Ughelli",
+      "n_days": 2,
+      "invitor": "favour",
+      "invitor_phone": "09068241479",
+      "booked_Date": "29/12/2026",
+      "booked_time": "15:02:15"
+    },
+    {
+      "id": "efbf8dc3-a609-47e3-942a-8c0c0efc5149",
+      "ev_date": "10-02-2026",
+      "event": "Mariage",
+      "time": "12:00 PM",
+      "location": "Ughelli",
+      "n_days": 2,
+      "invitor": "favourStar",
+      "invitor_phone": "09048276055",
+      "booked_Date": "29/12/2026",
+      "booked_time": "15:04:06"
+    },
+    {
+      "id": "4b9a6a2e-dac7-462f-9bb5-e66db7966b70",
+      "ev_date": "10-02-2026",
+      "event": "Mariage",
+      "time": "12:00 PM",
+      "location": "Ughelli",
+      "n_days": 2,
+      "invitor": "favourStar",
+      "invitor_phone": "09048276055",
+      "booked_Date": "29/12/2026",
+      "booked_time": "15:09:36"
+    },
+    {
+      "id": "5e7ce6d4-5cbf-4d1f-8033-951d1d85bbf5",
+      "ev_date": "11-02-2026",
+      "event": "Mariage",
+      "time": "12:00 PM",
+      "location": "asaka",
+      "n_days": 2,
+      "invitor": "favourStar",
+      "invitor_phone": "09048276055",
+      "booked_Date": "29/12/2026",
+      "booked_time": "15:14:48"
+    },
+    {
+      "id": "afb1ecba-7483-431c-8c77-5c630cc2f2fb",
+      "ev_date": "12-02-2026",
+      "event": "Mariage",
+      "time": "12:00 PM",
+      "location": "asaka",
+      "n_days": 2,
+      "invitor": "favourStar",
+      "invitor_phone": "09048276055",
+      "booked_Date": "29/12/2026",
+      "booked_time": "15:15:35"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "576aaade-f9a4-4085-a620-af6a2c5e779e",
+      "userId": "79b78c99-f5f8-475b-811e-a030bd08f279",
+      "phone": "09048276055",
+      "name": "favour"
+    },
+    {
+      "id": "d79e4646-b421-4d5a-a143-1480399405be",
+      "userId": "37d9992c-ec61-4ef8-80f6-16ade235f796",
+      "phone": "09068241479",
+      "name": "favour"
+    }
+  ]
+}
