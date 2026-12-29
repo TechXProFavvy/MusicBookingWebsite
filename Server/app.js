@@ -6,7 +6,12 @@ config();
 const app = express();
 const PORT = process.env.PORT || 6500;
 
-app.use(cors());
+const ORIGIN = {
+  origin: [],
+  Credential: true,
+};
+
+app.use(cors(ORIGIN));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
