@@ -23,63 +23,74 @@ export const getAllBookings = async (req, res, next) => {
 
     return res.status(200).json({ data: userData });
   } catch (error) {
+    next(error);
     throw new Error(`Error: ${error}`);
   }
 };
 
 export const postNewBooking = async (req, res, next) => {
   const { ev_date, event, time, location, n_days, invitor, invitor_phone } =
-    await req.body;
+    req.body;
 
-  if (!ev_date || !event || !time || !invitor || !invitor_phone)
+  if (!ev_date || !event || !time || !invitor || !invitor_phone) {
     return res.status(400).send("Please enter the full event information");
+  }
+
   try {
-    let newEvent = {
+    const newEvent = {
       id: uid(),
-      ev_date: ev_date,
+      ev_date,
       event: event.trim(),
-      time: time,
-      location: location.trim(),
-      n_days: n_days,
-      invitor: invitor,
-      invitor_phone: invitor_phone,
+      time,
+      location: location ? location.trim() : "",
+      n_days,
+      invitor: invitor.trim(),
+      invitor_phone: invitor_phone.trim(),
       booked_Date: new Date().toLocaleDateString(),
       booked_time: new Date().toLocaleTimeString(),
     };
-    let existingBooking = db.bookings.find((booked) => {
-      return (
-        (booked.event === newEvent.event) &
-        (booked.invitor_phone === newEvent.invitor_phone) &
-        (booked.ev_date === newEvent.ev_date)
-      );
-    });
-    if (existingBooking) return res.status(400).send("Booking Already Exists");
+
+    const existingBooking = db.bookings.find(
+      (booked) =>
+        (booked.event === newEvent.event &&
+          booked.invitor_phone === newEvent.invitor_phone) ||
+        booked.ev_date === newEvent.ev_date,
+    );
+
+    if (existingBooking) {
+      return res.status(400).send("Booking Already Exists");
+    }
 
     db.bookings.push(newEvent);
-    saveToDatabase();
-    res.json({
-      message: "Booking Created Successfully",
-      data: publicUser(newEvent),
-    });
 
-    // accounts
+    // Check db.accounts for an existing phone number
+    const existingAccount = db.accounts.find(
+      (account) => account.phone === newEvent.invitor_phone,
+    );
 
-    let newAccount = {
+    if (existingAccount) {
+      saveToDatabase();
+      return res.status(201).json({
+        message: "Created booking, phone number already has an account",
+        data: publicUser(newEvent),
+      });
+    }
+
+    const newAccount = {
       id: uid(),
       userId: newEvent.id,
-      phone: invitor_phone,
-      name: invitor,
+      phone: newEvent.invitor_phone,
+      name: newEvent.invitor,
     };
-    let existing = db.bookings.find((account) => new Set(account.phone));
-    if (existing)
-      return res.send("Created booking but phone number already exists");
-    await db.accounts.push(newAccount);
+
+    db.accounts.push(newAccount);
     saveToDatabase();
-    return res
-      .status(201)
-      .json({ message: "Booked Successfully!", data: publicUser(newEvent) });
+
+    return res.status(201).json({
+      message: "Booked Successfully!",
+      data: publicUser(newEvent),
+    });
   } catch (err) {
-    throw new Error(`Error: ${err}`);
+    return next(err);
   }
-  next();
 };
