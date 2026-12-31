@@ -67,6 +67,7 @@
           transition: all 0.1s ease-in-out;
           &:hover {
             scale: 1.03;
+            box-shadow: var(--shadow-btn-hover);
           }
         }
         .accept {
