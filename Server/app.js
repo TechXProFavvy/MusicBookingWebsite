@@ -7,7 +7,10 @@ const app = express();
 const PORT = process.env.PORT || 6500;
 
 const ORIGIN = {
-  origin: [],
+  origin: [
+    "http://localhost:5173/",
+    "https://music-booking-website.netlify.app",
+  ],
   Credential: true,
 };
 
