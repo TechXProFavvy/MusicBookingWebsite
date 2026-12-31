@@ -10,7 +10,7 @@ export const NavbarMenu = () => {
       <nav className="link">
         <NavLink to="/">home</NavLink>
         <NavLink to="/terms">terms</NavLink>
-        <NavLink to="/music">music</NavLink>
+        <NavLink to="/book">book</NavLink>
         <NavLink to="/bookings">bookings</NavLink>
       </nav>
       <div className="user">guest</div>

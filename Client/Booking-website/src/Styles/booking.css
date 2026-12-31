@@ -1,0 +1,220 @@
+.event-container {
+  width: 100%;
+  height: 100%;
+  padding: 0.5rem;
+}
+.ecount {
+  display: if(media(width > 660px): none; else: flex;);
+}
+.event-card {
+  display: none;
+}
+.event-table {
+  width: 100%;
+  padding: 10px;
+  overflow: auto;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+.event-table table {
+  width: 80%;
+  vertical-align: middle;
+  border-collapse: collapse;
+  box-shadow: var(--shadow-card);
+  border-radius: 4px;
+  margin: auto;
+  caption {
+    font-weight: 700;
+    font-size: large;
+  }
+
+  thead tr th {
+    text-align: left;
+    border-bottom: 2px solid var(--bg-base);
+    position: sticky;
+    top: 0;
+    padding: 0.5rem;
+    text-transform: uppercase;
+    &:last-child {
+      text-align: center;
+    }
+  }
+
+  tbody {
+    text-align: justify;
+    vertical-align: middle;
+
+    td {
+      padding: 0.5rem;
+      vertical-align: middle;
+      text-transform: capitalize;
+    }
+    tr {
+      width: 100%;
+      .action {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 0.8rem;
+        button {
+          text-transform: capitalize;
+          border: none;
+          border-radius: 4px;
+          padding: 0.5rem;
+          box-shadow: var(--shadow-card);
+          transition: all 0.1s ease-in-out;
+          &:hover {
+            scale: 1.03;
+          }
+        }
+        .accept {
+          background: var(--status-available);
+          color: var(--color-light);
+        }
+        .reject {
+          background: var(--status-soldout);
+          color: var(--color-light);
+        }
+      }
+    }
+  }
+}
+
+/* --------------Mobile-------------------- */
+
+@media screen and (max-width: 660px) {
+  .event-container {
+    width: 100%;
+    height: 100%;
+    padding: 0.5rem;
+  }
+  .ecount {
+    position: fixed;
+    background: var(--bg-base);
+    width: 50px;
+    height: 50px;
+    bottom: 10%;
+    left: 45%;
+    border-radius: 50%;
+    color: var(--color-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-card);
+  }
+  .event-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    overflow: auto;
+    height: 100vh;
+    ul {
+      width: 100%;
+      height: 100%;
+      box-shadow: var(--shadow-card);
+      padding: 0.5rem;
+      line-height: 30px;
+      border-radius: 6px;
+    }
+    ul li {
+      display: flex;
+      justify-content: space-between;
+      button {
+        border: none;
+        text-transform: capitalize;
+        background: var(--status-soldout);
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: var(--shadow-card);
+        color: var(--color-light);
+        &:hover {
+          scale: 1.03;
+        }
+
+        .reject {
+          background: var(--status-soldout);
+          color: var(--color-light);
+        }
+      }
+      h2 {
+        font-size: 16px;
+      }
+    }
+  }
+  .event-table {
+    width: 100%;
+    padding: 10px;
+    overflow: auto;
+    display: none;
+  }
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  .event-table table {
+    width: 80%;
+    vertical-align: middle;
+    border-collapse: collapse;
+    box-shadow: var(--shadow-card);
+    border-radius: 4px;
+    margin: auto;
+    caption {
+      font-weight: 700;
+      font-size: large;
+    }
+
+    thead tr th {
+      text-align: left;
+      border-bottom: 2px solid var(--bg-base);
+      position: sticky;
+      top: 0;
+      padding: 0.5rem;
+      text-transform: uppercase;
+      &:last-child {
+        text-align: center;
+      }
+    }
+
+    tbody {
+      text-align: justify;
+      vertical-align: middle;
+
+      td {
+        padding: 0.5rem;
+        vertical-align: middle;
+        text-transform: capitalize;
+      }
+      tr {
+        width: 100%;
+        .action {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          padding: 0.8rem;
+          button {
+            text-transform: capitalize;
+            border: none;
+            border-radius: 4px;
+            padding: 0.5rem;
+            box-shadow: var(--shadow-card);
+            transition: all 0.1s ease-in-out;
+            &:hover {
+              scale: 1.03;
+            }
+          }
+          .accept {
+            background: var(--status-available);
+            color: var(--color-light);
+          }
+          .reject {
+            background: var(--status-soldout);
+            color: var(--color-light);
+          }
+        }
+      }
+    }
+  }
+}

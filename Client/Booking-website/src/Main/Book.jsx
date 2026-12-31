@@ -1,3 +1,3 @@
-export const Music = () => {
+export const Book = () => {
   return <div className="music">Music Page</div>;
 };

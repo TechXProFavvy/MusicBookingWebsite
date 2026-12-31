@@ -9,7 +9,7 @@
   --color-secondary: #ec4899; /* Neon Magenta - VIP badges, hot events */
   --color-accent: #06b6d4; /* Stage Cyan - Verified artists, audio waves */
   --color-light: #fff; /* Stage Cyan - Verified artists, audio waves */
-
+  --crimson: #dc143c;
   /* ==========================================================================
      2. NEUTRAL & SURFACE COLORS (Dark Stage Theme)
      ========================================================================== */
@@ -17,6 +17,7 @@
   --bg-surface: #121216; /* Artist cards, event containers */
   --bg-surface-elevated: #1c1c24; /* Modals, dropdowns, sticky booking bar */
   --bg-glass: rgba(24, 24, 32, 0.7);
+  --bg-dark: rgba(24, 24, 32, 1);
 
   /* Text Hierarchy */
   --text-primary: #fafafa; /* Headlines, artist names */
@@ -126,4 +127,14 @@
 }
 body {
   background-color: var(--bg-base);
+}
+.loading {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 25px;
+  text-transform: capitalize;
 }
